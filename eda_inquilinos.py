@@ -381,3 +381,22 @@ plt.xlabel("Variable")
 plt.ylabel("Variable")
 plt.tight_layout()
 guardar("p20_correlacion.png")
+
+# Pregunta 21: ¿quién sale más de casa, los nocturnos o los madrugadores?
+print("\n== Pregunta 21 ==")
+salidas = pd.DataFrame({
+    "Prefiere salir": inquilinos["plan_perfecto"] == "salir",
+    "Va al cine": inquilinos["cine"] == "si",
+})
+porcentajes = (salidas.groupby(inquilinos["ritmo"]).mean() * 100).round(2)
+print(porcentajes)
+
+fig, ejes = plt.subplots(1, 2, figsize=(10, 4))
+for eje, columna in zip(ejes, porcentajes.columns):
+    sns.barplot(x=porcentajes.index, y=porcentajes[columna], color="steelblue", ax=eje)
+    eje.bar_label(eje.containers[0], fmt="%.1f %%")
+    eje.set_title(columna)
+    eje.set_xlabel("Ritmo")
+    eje.set_ylabel("Porcentaje de inquilinos")
+plt.tight_layout()
+guardar("p21.png")
