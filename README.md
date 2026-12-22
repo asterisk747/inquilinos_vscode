@@ -17,3 +17,13 @@ python -m venv .venv
 pip install pandas numpy matplotlib seaborn
 python3 eda_inquilinos.py
 ```
+
+## Pregunta 21: ¿quién sale más de casa, los nocturnos o los madrugadores?
+
+Aquellos inquilinos con ritmo nocturno tienen actividades fuera de casa casi el doble que los madrugadores.
+
+De los madrugadores, el 31.10% prefiere salir y al 36.38% le gusta ir al cine.
+
+De los nocturnos, el 65.37% prefiere salir y el 63.79% va al cine.
+
+![Salidas según el ritmo](figuras/p21.png)
